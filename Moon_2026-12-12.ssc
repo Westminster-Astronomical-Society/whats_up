@@ -1,0 +1,153 @@
+// Name: The Moon (12 December 2026)
+// License: CC0 1.0 Universal Public Domain
+// Author: Chris Bennett
+// Version: 1.0
+// Description: Features visible on the Moon on 12 December 2026, as seen from Bear Branch.
+// The Moon is 3 days old,waxing crescent with the terminator west of Mare Crisium and Mare Fecunditatis.
+
+const dtg = "2026-12-12T16:45:00";
+const loc = { lon: -76.986769, lat: 39.647307, elev: 210, name: "BBNC", planet: "Earth" };
+const landscape = "Bear Branch 2"; // has a fairly clear view of the sky
+const skyculture = "modern"; // modern sky culture has lines, art, and asterisms.
+
+include("settings.inc");
+include("common_objects.inc");
+
+setup(); // see settings.inc for setup details
+setSunset()
+
+NomenclatureMgr.setColor(Black);
+NomenclatureMgr.setFlagShowNomenclature(true);
+NomenclatureMgr.setFlagShowSpecialNomenclatureOnly(true);
+
+core.waitForKeypress();
+// Fast forward to the end of astronomical twilight (evening)
+fastForward(800, getAstTwilightEnd());
+LandscapeMgr.setFlagAtmosphere(false);
+
+// Solar System
+
+core.waitForKeypress();
+// The Moon is waxing crescent, visible early in the Southwest sky
+var moon = core.getObjectInfo("Moon");
+goToAltAz(moon);
+core.waitForKeypress();
+zoomToObject(moon, fov=2, duration=4);
+core.waitForKeypress();
+
+fov = 1
+core.selectObjectByName("Mare Tranquillitatis (Moon)");
+ core.moveToSelectedObject(4, fov/6);
+StelMovementMgr.zoomTo(fov, 4);
+ core.wait(2);
+ LabelMgr.labelObject("Mare Crisium", "Mare Crisium (Moon)", true, 14, "#999999", "E", labelDistance = 1.0);
+ core.wait(2);
+ LabelMgr.labelObject("Mare Fecunditatis", "Mare Fecunditatis (Moon)", true, 14, "#999999","E", labelDistance = 1.0);
+ core.waitForKeypress();
+LabelMgr.deleteAllLabels();
+
+fov = .15
+core.selectObjectByName("De La Rue (crater, Moon)");
+core.moveToSelectedObject(4, fov/6);
+StelMovementMgr.zoomTo(fov, 4);
+core.wait(2);
+LabelMgr.labelObject("Endymion", "Endymion (crater, Moon)", true, 14, "#CCCCCC", "E", labelDistance = -1.0);
+core.wait(2);
+LabelMgr.labelObject("De La Rue", "De La Rue (crater, Moon)", true, 14, "#CCCCCC", "E", labelDistance = -1.0);
+core.wait(2);
+LabelMgr.labelObject("Atlas", "Atlas (crater, Moon)", true, 14, "#999999", "W", labelDistance = -1.0);
+core.wait(2);
+LabelMgr.labelObject("Hercules", "Hercules (crater, Moon)", true, 14, "#999999", "W", labelDistance = -1.0);
+core.wait(2);
+core.waitForKeypress();
+LabelMgr.deleteAllLabels();
+
+fov = .15
+core.selectObjectByName("Cepheus (crater, Moon)");
+core.moveToSelectedObject(4, fov/6);
+StelMovementMgr.zoomTo(fov, 4);
+core.wait(2);
+LabelMgr.labelObject("Oersted", "Oersted (crater, Moon)", true, 14, "#CCCCCC", "E", labelDistance = -1.0);
+core.wait(2);
+LabelMgr.labelObject("Cephus", "Cepheus (crater, Moon)", true, 14, "#CCCCCC", "E", labelDistance = -1.0);
+core.wait(2);
+LabelMgr.labelObject("Franklin", "Franklin (crater, Moon)", true, 14, "#CCCCCC", "E", labelDistance = -1.0);
+core.waitForKeypress();
+LabelMgr.deleteAllLabels();
+
+fov = .15
+core.selectObjectByName("Geminus (crater, Moon)");
+core.moveToSelectedObject(4, fov/6);
+StelMovementMgr.zoomTo(fov, 4);
+core.wait(2);
+LabelMgr.labelObject("Geminus", "Geminus (crater, Moon)", true, 14, "#CCCCCC", "E", labelDistance = -1.0);
+core.wait(2);
+LabelMgr.labelObject("Cleomedes", "Cleomedes (crater, Moon)", true, 14, "#CCCCCC", "E", labelDistance = -1.0);
+core.wait(2);
+LabelMgr.labelObject("Montes Taurus", "Montes Taurus (Moon)", true, 14, "#CCCCCC", "E", labelDistance = -1.0);
+core.waitForKeypress();
+LabelMgr.deleteAllLabels();
+
+fov = .1
+core.selectObjectByName("Mare Crisium (Moon)");
+core.moveToSelectedObject(4, fov/6);
+StelMovementMgr.zoomTo(fov, 4);
+core.wait(2);
+LabelMgr.labelObject("Mare Crisium", "Mare Crisium (Moon)", true, 14, "#CCCCCC", "N", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Dorsum Oppel", "Dorsum Oppel (Moon)", true, 14, "#CCCCCC", "S", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Dorsum Termier", "Dorsum Termier (Moon)", true, 14, "#CCCCCC", "N", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Dorsa Tetyaev", "Dorsa Tetyaev (Moon)", true, 14, "#CCCCCC", "N", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Dorsa Harker", "Dorsa Harker (Moon)", true, 14, "#CCCCCC", "N", labelDistance = 1.0);
+
+core.waitForKeypress();
+LabelMgr.deleteAllLabels();
+
+fov = .15
+core.selectObjectByName("Mare Fecunditatis (Moon)");
+core.moveToSelectedObject(4, fov/6);
+StelMovementMgr.zoomTo(fov, 4);
+core.wait(2);
+LabelMgr.labelObject("Mare Fecunditatis", "Mare Fecunditatis (Moon)", true, 14, "#CCCCCC", "S", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Langrenus", "Langrenus (crater, Moon)", true, 14, "#CCCCCC", "S", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Colombo", "Colombo (crater, Moon)", true, 14, "#CCCCCC", "S", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Goclenius", "Goclenius (crater, Moon)", true, 14, "#CCCCCC", "S", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Dorsa Geikie", "Dorsa Geikie (Moon)", true, 14, "#CCCCCC", "N", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Dorsa Andrusov", "Dorsa Andrusov (Moon)", true, 14, "#CCCCCC", "N", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Dorsa Mawson", "Dorsa Mawson (Moon)", true, 14, "#CCCCCC", "N", labelDistance = 1.0);
+core.wait(2);
+
+core.waitForKeypress();
+LabelMgr.deleteAllLabels();
+
+fov = .15
+core.selectObjectByName("Snellius (crater, Moon)");
+core.moveToSelectedObject(4, fov/6);
+StelMovementMgr.zoomTo(fov, 4);
+core.wait(2);
+LabelMgr.labelObject("Stevinus", "Stevinus (crater, Moon)", true, 14, "#CCCCCC", "S", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Snellius", "Snellius (crater, Moon)", true, 14, "#CCCCCC", "S", labelDistance = 1.0);
+core.wait(2);
+LabelMgr.labelObject("Petavius", "Petavius (crater, Moon)", true, 14, "#CCCCCC", "S", labelDistance = 1.0);
+core.wait(2);
+
+
+core.waitForKeypress();
+LabelMgr.deleteAllLabels();
+
+zoomToObject(moon, fov=2, duration=4);
+core.waitForKeypress();
+goToAltAz(moon);
+core.waitForKeypress();
+
+core.setGuiVisible(true);
